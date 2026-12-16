@@ -3,7 +3,10 @@ import Link from "next/link";
 import { PrintButton } from "@/components/PrintButton";
 import { academic, cases, certificates, education, experience, profile, skillGroups, skills } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Resume | Saiprranav Segar" };
+export const metadata: Metadata = {
+  title: "Resume | Saiprranav Segar",
+  alternates: { canonical: "/resume" },
+};
 
 export default function Resume() {
   return (

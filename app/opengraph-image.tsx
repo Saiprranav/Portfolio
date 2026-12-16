@@ -1,5 +1,7 @@
+import { readFile } from "node:fs/promises";
+import path from "node:path";
 import { ImageResponse } from "next/og";
-import { profile } from "@/lib/data";
+import { profile, siteUrl } from "@/lib/data";
 
 // The picture shown when the site link is shared (LinkedIn, WhatsApp, X).
 // Built once at build time, in the "marker" theme colours.
@@ -16,7 +18,13 @@ const tags: { text: string; bg: string }[] = [
   { text: "AI agents", bg: "#ffd93d" },
 ];
 
-export default function Image() {
+// The image renderer can't read the site's variable font, so it uses static copies.
+const font = (weight: 500 | 600 | 800) =>
+  readFile(path.join(process.cwd(), `node_modules/@fontsource/archivo/files/archivo-latin-${weight}-normal.woff`)).then(
+    (data) => ({ name: "Archivo", data, weight, style: "normal" as const }),
+  );
+
+export default async function Image() {
   return new ImageResponse(
     (
       <div
@@ -29,11 +37,13 @@ export default function Image() {
           padding: "72px 80px",
           background: "#eef1f5",
           color: ink,
+          fontFamily: "Archivo",
+          fontWeight: 500,
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
           <div style={{ width: 22, height: 22, background: "#1d46c9", borderRadius: 4 }} />
-          <div style={{ fontSize: 28, color: "#4c5870" }}>saiprranav.vercel.app</div>
+          <div style={{ fontSize: 28, color: "#4c5870" }}>{new URL(siteUrl).host}</div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 28 }}>
@@ -55,6 +65,6 @@ export default function Image() {
         </div>
       </div>
     ),
-    size,
+    { ...size, fonts: await Promise.all([font(500), font(600), font(800)]) },
   );
 }

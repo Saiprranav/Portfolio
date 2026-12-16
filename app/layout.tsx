@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/archivo/wdth.css";
+import { siteUrl } from "@/lib/data";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://saiprranav.vercel.app"),  title: "Saiprranav Segar | Applied ML and NLP",
+  metadataBase: new URL(siteUrl),
+  title: "Saiprranav Segar | Applied ML and NLP",
   description:
     "Portfolio of Saiprranav Segar, an applied ML and NLP practitioner who leads a four-member team building extraction models, vector search and AI agents.",
   openGraph: {

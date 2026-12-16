@@ -1,5 +1,7 @@
 // All site content lives here. Every fact comes from the resume and certificates.
 
+export const siteUrl = "https://saiprranav.vercel.app";
+
 export const profile = {
   name: "Saiprranav Segar",
   role: "Applied ML / NLP practitioner and team lead",
