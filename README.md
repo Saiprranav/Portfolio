@@ -21,4 +21,9 @@ To add a theme, add its colours in `globals.css`, its swatch in `lib/data.ts`, a
 
 ## Publish it
 
-Push the folder to GitHub and import it in Vercel. No settings or environment variables are needed.
+Vercel builds every push.
+
+- `main` is the live site.
+- `preprod` is the test copy. It has its own preview link and never changes the live site.
+
+Push changes to `preprod`, check the preview, then merge `preprod` into `main` to publish.
