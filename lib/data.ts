@@ -7,6 +7,10 @@ export const profile = {
   role: "Applied ML / NLP practitioner and team lead",
   location: "Kanchipuram, Tamil Nadu, India",
   email: "saiprranavs@gmail.com",
+  links: [
+    { name: "LinkedIn", url: "https://www.linkedin.com/in/saiprranav-segar-sinkirito/" },
+    { name: "GitHub", url: "https://github.com/Saiprranav" },
+  ],
   summary:
     "Applied ML / NLP practitioner with about two years of industry experience building and deploying NLP models, LLM applications and agentic systems. Currently leading a four-member team at Zinnov across AI agents, automation and ML model development. Strong in transformer fine-tuning, information extraction, retrieval-augmented generation and cost-efficient model deployment, with a focus on taking models from experiment to production.",
 };

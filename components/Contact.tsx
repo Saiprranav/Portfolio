@@ -50,6 +50,11 @@ export function Contact() {
               </motion.span>
             </AnimatePresence>
           </button>
+          {profile.links.map((l) => (
+            <a key={l.name} className="btn" href={l.url} target="_blank" rel="me noreferrer">
+              {l.name}
+            </a>
+          ))}
           <a className="btn" href="/resume">
             Open resume
           </a>

@@ -19,6 +19,7 @@ const person = {
     "@type": "Person",
     name: profile.name,
     url: siteUrl,
+    sameAs: profile.links.map((l) => l.url),
     jobTitle: profile.role,
     worksFor: { "@type": "Organization", name: "Zinnov" },
     alumniOf: { "@type": "CollegeOrUniversity", name: education.school },

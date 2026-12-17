@@ -22,6 +22,14 @@ export default function Resume() {
         <p>
           {profile.location} | <a href={`mailto:${profile.email}`}>{profile.email}</a>
         </p>
+        <p>
+          {profile.links.map((l, i) => (
+            <span key={l.name}>
+              {i > 0 && " | "}
+              <a href={l.url}>{l.url.replace(/^https:\/\/(www\.)?|\/$/g, "")}</a>
+            </span>
+          ))}
+        </p>
       </header>
 
       <h2>Summary</h2>
